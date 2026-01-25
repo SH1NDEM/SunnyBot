@@ -1,19 +1,14 @@
-from telegram import Update
-from telegram.ext import ContextTypes
+import os
+from telegram import InputMediaPhoto
+from bot.keyboards.keyboards import main_menu
 
-from keyboards.menus import main_menu
+async def start(update, context):
+    # Путь к sunny.jpg
+    sunny_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../photos/sunny.jpg"))
 
-
-MAIN_TEXT = (
-    "<b>Добро пожаловать 👋</b>\n\n"
-    "Выберите раздел, который вам подходит:"
-)
-
-
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    if update.message:
-        await update.message.reply_text(
-            MAIN_TEXT,
-            reply_markup=main_menu(),
-            parse_mode="HTML"
-        )
+    # Если уже есть сообщение, его можно не трогать — иначе создаём новое
+    await update.message.reply_photo(
+        photo=open(sunny_path, "rb"),
+        caption="Выберите раздел:",
+        reply_markup=main_menu()
+    )

@@ -1,8 +1,8 @@
 from telegram import Update
 from telegram.ext import ContextTypes
 
-from keyboards.menus import back_to_main
-from texts.kids import KIDS_TEXT
+from bot.keyboards.menus import back_to_main
+from bot.texts.kids import KIDS_TEXT
 
 
 async def kids_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):

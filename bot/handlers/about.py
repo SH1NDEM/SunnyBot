@@ -1,8 +1,8 @@
 from telegram import Update
 from telegram.ext import ContextTypes
 
-from keyboards.menus import main_menu, about_menu, back_to_about
-from texts.about import ABOUT_TEXT, PEOPLE
+from bot.keyboards.menus import main_menu, about_menu, back_to_about
+from bot.texts.about import ABOUT_TEXT, PEOPLE
 
 
 async def about_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
